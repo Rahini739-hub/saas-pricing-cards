@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel — Editorial SaaS Pricing",
+  "description": "Precision design-system governance and release operations pricing for modern product teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

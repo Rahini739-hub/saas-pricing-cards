@@ -1,0 +1,737 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-deep: #123C3A;
+  --color-cream-warm: #F3EBDD;
+  --color-orange-accent: #E58A35;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --palette-teal: #123C3A;
+  --palette-cream: #F3EBDD;
+  --palette-orange: #E58A35;
+
+  --teal-muted: rgba(18, 60, 58, 0.72);
+  --teal-subtle: rgba(18, 60, 58, 0.52);
+  --teal-line: rgba(18, 60, 58, 0.16);
+  --teal-line-strong: rgba(18, 60, 58, 0.34);
+  --teal-tint: rgba(18, 60, 58, 0.05);
+
+  --cream-muted: rgba(243, 235, 221, 0.78);
+  --cream-line: rgba(243, 235, 221, 0.2);
+  --cream-tint: rgba(243, 235, 221, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--palette-cream);
+    color: var(--palette-teal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--palette-cream);
+    color: var(--palette-teal);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--palette-orange);
+    color: var(--palette-teal);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SCULPTED LIQUID METAL PILL BUTTONS & FLOATING PHYSICS
+   Strictly composed from #123C3A, #F3EBDD, #E58A35 and derived tonal mixes
+   ========================================================================== */
+
+@keyframes lmFloatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes lmFloatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes lmCausticSweep {
+  0% {
+    transform: translate3d(-120%, -18%, 0) rotate(22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.48;
+  }
+  52% {
+    opacity: 0.34;
+  }
+  70% {
+    transform: translate3d(135%, 18%, 0) rotate(22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(135%, 18%, 0) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+/* Layer 1: Continuous organic idle float */
+.lm-float-stage {
+  --lm-float-duration: 5.2s;
+  --lm-float-delay: 0s;
+  position: relative;
+  display: inline-flex;
+  animation: lmFloatGentle var(--lm-float-duration) ease-in-out var(--lm-float-delay)
+    infinite;
+  will-change: transform;
+}
+
+.lm-float-stage-subtle {
+  --lm-float-duration: 5.8s;
+  --lm-float-delay: -1.4s;
+  position: relative;
+  display: inline-flex;
+  animation: lmFloatSubtle var(--lm-float-duration) ease-in-out var(--lm-float-delay)
+    infinite;
+  will-change: transform;
+}
+
+.lm-float-stage.w-full,
+.lm-float-stage-subtle.w-full {
+  display: flex;
+  width: 100%;
+}
+
+/* Layer 2: Smooth hover elevation and tactile press-down */
+.lm-lift-stage {
+  display: inline-flex;
+  width: 100%;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lm-float-stage:hover .lm-lift-stage,
+.lm-float-stage-subtle:hover .lm-lift-stage {
+  transform: translate3d(0, -4px, 0) scale(1.016);
+}
+
+.lm-float-stage:has(.liquid-metal-shell:active) .lm-lift-stage,
+.lm-float-stage-subtle:has(.liquid-metal-shell:active) .lm-lift-stage {
+  transform: translate3d(0, 2.5px, 0) scale(0.974);
+  transition-duration: 110ms;
+}
+
+/* Layer 3: Sculpted 3D Metallic Bezel + Perspective Pointer Tilt */
+.liquid-metal-shell {
+  --lm-x: 50%;
+  --lm-y: 28%;
+  --lm-angle: 132deg;
+  --lm-rx: 0deg;
+  --lm-ry: 0deg;
+  --lm-sheen-opacity: 0.44;
+  --lm-caustic-duration: 7.4s;
+  --lm-caustic-delay: -1.2s;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 3px;
+  cursor: pointer;
+  user-select: none;
+  transform-style: preserve-3d;
+  transform: perspective(760px) rotateX(var(--lm-rx)) rotateY(var(--lm-ry));
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.liquid-metal-shell:focus-visible {
+  outline: 2px solid var(--palette-orange);
+  outline-offset: 4px;
+}
+
+/* Outer machined chamfered metallic rim reacting to pointer angle */
+.liquid-metal-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  z-index: 0;
+  pointer-events: none;
+  transition: filter 240ms ease;
+}
+
+/* Soft outer rim crisp hairline */
+.liquid-metal-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 1.5px rgba(243, 235, 221, 0.65),
+    inset 0 -1.5px 2px rgba(18, 60, 58, 0.42);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Sculpted 3D Metallic Crown Surface */
+.liquid-metal-surface {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition:
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Curved top specular dome ridge (gives sculpted 3D convex form) */
+.liquid-metal-dome {
+  position: absolute;
+  top: 2px;
+  left: 7%;
+  right: 7%;
+  height: 44%;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Continuous ambient liquid light reflection wave */
+.liquid-metal-caustic {
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  width: 46%;
+  pointer-events: none;
+  z-index: 2;
+  animation: lmCausticSweep var(--lm-caustic-duration) cubic-bezier(0.4, 0, 0.2, 1)
+    var(--lm-caustic-delay) infinite;
+}
+
+/* Cursor-tracking liquid mercury specular pool */
+.liquid-metal-specular {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--lm-sheen-opacity);
+  transition: opacity 240ms ease;
+}
+
+/* Subtle metallic grain ribbing */
+.liquid-metal-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.12;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(243, 235, 221, 0.22) 0px,
+    rgba(243, 235, 221, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ==========================================================================
+   VARIANT A: MOLTEN AMBER-BRONZE LIQUID METAL (#E58A35 + #F3EBDD + #123C3A)
+   ========================================================================== */
+
+.liquid-metal-amber {
+  box-shadow:
+    0 18px 34px -14px rgba(18, 60, 58, 0.5),
+    0 8px 16px -6px rgba(18, 60, 58, 0.26),
+    0 2px 5px rgba(18, 60, 58, 0.16);
+}
+
+.liquid-metal-amber::before {
+  background: conic-gradient(
+    from var(--lm-angle),
+    #F3EBDD 0deg,
+    color-mix(in srgb, #E58A35 72%, #F3EBDD 28%) 48deg,
+    color-mix(in srgb, #123C3A 68%, #E58A35 32%) 128deg,
+    #F3EBDD 198deg,
+    color-mix(in srgb, #E58A35 88%, #123C3A 12%) 265deg,
+    color-mix(in srgb, #F3EBDD 76%, #E58A35 24%) 320deg,
+    #F3EBDD 360deg
+  );
+}
+
+.liquid-metal-amber .liquid-metal-surface {
+  color: #123C3A;
+  text-shadow: 0 1px 0 rgba(243, 235, 221, 0.45);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 235, 221, 0.34) 0%,
+      rgba(243, 235, 221, 0.04) 45%,
+      rgba(18, 60, 58, 0.16) 100%
+    ),
+    linear-gradient(
+      var(--lm-angle),
+      color-mix(in srgb, #E58A35 66%, #F3EBDD 34%) 0%,
+      #E58A35 36%,
+      color-mix(in srgb, #E58A35 82%, #123C3A 18%) 72%,
+      color-mix(in srgb, #E58A35 74%, #F3EBDD 26%) 100%
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(243, 235, 221, 0.82),
+    inset 0 -4px 8px rgba(18, 60, 58, 0.34);
+}
+
+.liquid-metal-amber .liquid-metal-dome {
+  background: linear-gradient(
+    180deg,
+    rgba(243, 235, 221, 0.62) 0%,
+    rgba(243, 235, 221, 0.14) 55%,
+    rgba(243, 235, 221, 0) 100%
+  );
+}
+
+.liquid-metal-amber .liquid-metal-caustic {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(243, 235, 221, 0.48) 46%,
+    rgba(243, 235, 221, 0.72) 52%,
+    rgba(243, 235, 221, 0.25) 62%,
+    transparent 100%
+  );
+}
+
+.liquid-metal-amber .liquid-metal-specular {
+  background:
+    radial-gradient(
+      circle 105px at var(--lm-x) var(--lm-y),
+      rgba(243, 235, 221, 0.92) 0%,
+      rgba(243, 235, 221, 0.42) 26%,
+      rgba(229, 138, 53, 0.12) 54%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 150px 55px at calc(100% - var(--lm-x)) calc(100% - var(--lm-y)),
+      rgba(18, 60, 58, 0.22) 0%,
+      transparent 72%
+    );
+}
+
+.liquid-metal-amber:hover {
+  --lm-sheen-opacity: 1;
+  box-shadow:
+    0 24px 42px -12px rgba(18, 60, 58, 0.56),
+    0 10px 20px -6px rgba(229, 138, 53, 0.34),
+    0 3px 8px rgba(18, 60, 58, 0.22);
+}
+
+.liquid-metal-amber:active {
+  box-shadow:
+    0 5px 12px -4px rgba(18, 60, 58, 0.46),
+    0 2px 4px rgba(18, 60, 58, 0.24);
+}
+
+.liquid-metal-amber:active .liquid-metal-surface {
+  box-shadow:
+    inset 0 4px 8px rgba(18, 60, 58, 0.42),
+    inset 0 -1px 2px rgba(243, 235, 221, 0.55);
+}
+
+/* ==========================================================================
+   VARIANT B: ANODIZED DEEP PATINA TEAL METAL (#123C3A + #F3EBDD + #E58A35)
+   ========================================================================== */
+
+.liquid-metal-teal {
+  box-shadow:
+    0 18px 34px -14px rgba(18, 60, 58, 0.58),
+    0 8px 16px -6px rgba(18, 60, 58, 0.3),
+    0 2px 5px rgba(18, 60, 58, 0.2);
+}
+
+.liquid-metal-teal::before {
+  background: conic-gradient(
+    from var(--lm-angle),
+    color-mix(in srgb, #F3EBDD 76%, #123C3A 24%) 0deg,
+    color-mix(in srgb, #E58A35 68%, #123C3A 32%) 62deg,
+    #123C3A 145deg,
+    color-mix(in srgb, #F3EBDD 72%, #E58A35 28%) 212deg,
+    color-mix(in srgb, #E58A35 55%, #123C3A 45%) 288deg,
+    color-mix(in srgb, #F3EBDD 76%, #123C3A 24%) 360deg
+  );
+}
+
+.liquid-metal-teal .liquid-metal-surface {
+  color: #F3EBDD;
+  text-shadow: 0 -1px 0 rgba(18, 60, 58, 0.65);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 235, 221, 0.16) 0%,
+      rgba(243, 235, 221, 0.02) 44%,
+      rgba(18, 60, 58, 0.4) 100%
+    ),
+    linear-gradient(
+      var(--lm-angle),
+      color-mix(in srgb, #123C3A 78%, #F3EBDD 22%) 0%,
+      #123C3A 42%,
+      color-mix(in srgb, #123C3A 84%, #E58A35 16%) 76%,
+      color-mix(in srgb, #123C3A 80%, #F3EBDD 20%) 100%
+    );
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(243, 235, 221, 0.4),
+    inset 0 -4px 9px rgba(18, 60, 58, 0.85);
+}
+
+.liquid-metal-teal .liquid-metal-dome {
+  background: linear-gradient(
+    180deg,
+    rgba(243, 235, 221, 0.28) 0%,
+    rgba(229, 138, 53, 0.08) 60%,
+    rgba(243, 235, 221, 0) 100%
+  );
+}
+
+.liquid-metal-teal .liquid-metal-caustic {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 138, 53, 0.22) 38%,
+    rgba(243, 235, 221, 0.34) 52%,
+    rgba(229, 138, 53, 0.16) 66%,
+    transparent 100%
+  );
+}
+
+.liquid-metal-teal .liquid-metal-specular {
+  background:
+    radial-gradient(
+      circle 115px at var(--lm-x) var(--lm-y),
+      rgba(243, 235, 221, 0.44) 0%,
+      rgba(229, 138, 53, 0.32) 30%,
+      rgba(18, 60, 58, 0.08) 62%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 150px 55px at calc(100% - var(--lm-x)) calc(100% - var(--lm-y)),
+      rgba(229, 138, 53, 0.18) 0%,
+      transparent 74%
+    );
+}
+
+.liquid-metal-teal:hover {
+  --lm-sheen-opacity: 1;
+  box-shadow:
+    0 24px 40px -12px rgba(18, 60, 58, 0.62),
+    0 8px 18px -6px rgba(229, 138, 53, 0.24),
+    0 3px 8px rgba(18, 60, 58, 0.28);
+}
+
+.liquid-metal-teal:active {
+  box-shadow:
+    0 5px 12px -4px rgba(18, 60, 58, 0.52),
+    0 2px 4px rgba(18, 60, 58, 0.32);
+}
+
+.liquid-metal-teal:active .liquid-metal-surface {
+  box-shadow:
+    inset 0 4px 10px rgba(18, 60, 58, 0.92),
+    inset 0 -1px 2px rgba(243, 235, 221, 0.2);
+}
+
+/* ==========================================================================
+   VARIANT C: BRUSHED CREAM-SILVERED METAL (#F3EBDD + #E58A35 + #123C3A)
+   ========================================================================== */
+
+.liquid-metal-cream {
+  box-shadow:
+    0 14px 28px -12px rgba(18, 60, 58, 0.38),
+    0 5px 12px -4px rgba(18, 60, 58, 0.18);
+}
+
+.liquid-metal-cream::before {
+  background: conic-gradient(
+    from var(--lm-angle),
+    #F3EBDD 0deg,
+    color-mix(in srgb, #E58A35 55%, #F3EBDD 45%) 65deg,
+    color-mix(in srgb, #123C3A 55%, #F3EBDD 45%) 150deg,
+    #F3EBDD 225deg,
+    color-mix(in srgb, #E58A35 60%, #123C3A 40%) 298deg,
+    #F3EBDD 360deg
+  );
+}
+
+.liquid-metal-cream .liquid-metal-surface {
+  color: #123C3A;
+  text-shadow: 0 1px 0 rgba(243, 235, 221, 0.85);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 235, 221, 0.65) 0%,
+      rgba(243, 235, 221, 0.1) 50%,
+      rgba(18, 60, 58, 0.08) 100%
+    ),
+    linear-gradient(
+      var(--lm-angle),
+      #F3EBDD 0%,
+      color-mix(in srgb, #F3EBDD 84%, #E58A35 16%) 46%,
+      color-mix(in srgb, #F3EBDD 86%, #123C3A 14%) 82%,
+      #F3EBDD 100%
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(243, 235, 221, 0.96),
+    inset 0 -3px 6px rgba(18, 60, 58, 0.18);
+}
+
+.liquid-metal-cream .liquid-metal-dome {
+  background: linear-gradient(
+    180deg,
+    rgba(243, 235, 221, 0.88) 0%,
+    rgba(243, 235, 221, 0.12) 60%,
+    rgba(243, 235, 221, 0) 100%
+  );
+}
+
+.liquid-metal-cream .liquid-metal-caustic {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 138, 53, 0.22) 45%,
+    rgba(243, 235, 221, 0.72) 52%,
+    rgba(229, 138, 53, 0.18) 64%,
+    transparent 100%
+  );
+}
+
+.liquid-metal-cream .liquid-metal-specular {
+  background: radial-gradient(
+    circle 110px at var(--lm-x) var(--lm-y),
+    rgba(229, 138, 53, 0.36) 0%,
+    rgba(243, 235, 221, 0.58) 34%,
+    transparent 76%
+  );
+}
+
+.liquid-metal-cream:hover {
+  --lm-sheen-opacity: 1;
+  box-shadow:
+    0 20px 34px -12px rgba(18, 60, 58, 0.44),
+    0 8px 16px -6px rgba(229, 138, 53, 0.24);
+}
+
+.liquid-metal-cream:active {
+  box-shadow:
+    0 4px 10px -4px rgba(18, 60, 58, 0.36),
+    0 1px 3px rgba(18, 60, 58, 0.2);
+}
+
+.liquid-metal-cream:active .liquid-metal-surface {
+  box-shadow:
+    inset 0 3px 6px rgba(18, 60, 58, 0.26),
+    inset 0 -1px 2px rgba(243, 235, 221, 0.7);
+}
+
+/* ==========================================================================
+   SCULPTED LIQUID-METAL BILLING TRACK & CAPSULE THUMB
+   ========================================================================== */
+
+.lm-toggle-housing {
+  --lm-x: 50%;
+  --lm-y: 35%;
+  --lm-angle: 132deg;
+  position: relative;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--lm-angle),
+    color-mix(in srgb, #123C3A 70%, #F3EBDD 30%) 0deg,
+    color-mix(in srgb, #E58A35 60%, #123C3A 40%) 80deg,
+    #123C3A 170deg,
+    color-mix(in srgb, #F3EBDD 65%, #123C3A 35%) 250deg,
+    color-mix(in srgb, #E58A35 55%, #123C3A 45%) 320deg,
+    color-mix(in srgb, #123C3A 70%, #F3EBDD 30%) 360deg
+  );
+  box-shadow:
+    0 14px 28px -14px rgba(18, 60, 58, 0.4),
+    0 4px 10px -4px rgba(18, 60, 58, 0.18);
+  transition: box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lm-toggle-housing:hover {
+  box-shadow:
+    0 18px 34px -12px rgba(18, 60, 58, 0.48),
+    0 6px 14px -4px rgba(229, 138, 53, 0.24);
+}
+
+.lm-toggle-well {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #F3EBDD 88%, #123C3A 12%) 0%,
+    #F3EBDD 60%,
+    color-mix(in srgb, #F3EBDD 94%, #E58A35 6%) 100%
+  );
+  box-shadow:
+    inset 0 3px 7px rgba(18, 60, 58, 0.2),
+    inset 0 -1.5px 2px rgba(243, 235, 221, 0.9);
+  overflow: hidden;
+}
+
+.lm-toggle-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9999px;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 235, 221, 0.22) 0%,
+      rgba(243, 235, 221, 0.02) 45%,
+      rgba(18, 60, 58, 0.45) 100%
+    ),
+    linear-gradient(
+      var(--lm-angle),
+      color-mix(in srgb, #123C3A 80%, #F3EBDD 20%) 0%,
+      #123C3A 46%,
+      color-mix(in srgb, #123C3A 82%, #E58A35 18%) 100%
+    );
+  box-shadow:
+    inset 0 1.5px 2px rgba(243, 235, 221, 0.45),
+    inset 0 -3px 6px rgba(18, 60, 58, 0.85),
+    0 6px 14px -4px rgba(18, 60, 58, 0.45);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lm-toggle-thumb::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10%;
+  right: 10%;
+  height: 42%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 235, 221, 0.34) 0%,
+    rgba(243, 235, 221, 0) 100%
+  );
+}
+
+.lm-toggle-thumb::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    circle 90px at var(--lm-x) var(--lm-y),
+    rgba(229, 138, 53, 0.34) 0%,
+    rgba(243, 235, 221, 0.22) 34%,
+    transparent 74%
+  );
+}
+
+/* ==========================================================================
+   ARCHITECTURAL RIBBON BADGES & PRICE TRANSITIONS
+   ========================================================================== */
+
+.editorial-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--palette-orange);
+  color: var(--palette-teal);
+  padding: 0.35rem 1.15rem 0.35rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  box-shadow: 0 2px 6px rgba(18, 60, 58, 0.18);
+}
+
+.editorial-ribbon-fold {
+  position: relative;
+}
+
+.editorial-ribbon-fold::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 6px;
+  height: 6px;
+  background-color: color-mix(in srgb, #E58A35 55%, #123C3A 45%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@keyframes priceSettle {
+  0% {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-price-settle {
+  animation: priceSettle 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-float-stage,
+  .lm-float-stage-subtle,
+  .liquid-metal-caustic {
+    animation: none !important;
+  }
+  .lm-lift-stage,
+  .liquid-metal-shell {
+    transition: box-shadow 150ms ease !important;
+    transform: none !important;
+  }
+  .animate-price-settle {
+    animation: none;
+  }
+}
